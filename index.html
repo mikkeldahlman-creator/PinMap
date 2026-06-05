@@ -8,40 +8,143 @@
 
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-
-  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin="" />
 </head>
-
-<nav class="navbar navbar-expand-lg bg-body-tertiary">
-  <div class="container-fluid">
-    <a class="navbar-brand" href=""><img src="Nettsidelogo.png" width="200px" alt="Nettsidelogo" class="png"></a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarNavDropdown">
-      <ul class="navbar-nav">
-        <li class="nav-item">
-          <a class="nav-link active" aria-current="page" href="#">Home</a>
-        </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            Profile
-          </a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="#"><button class="btn btn-primary btn-sm" data-bs-toggle="offcanvas" data-bs-target="#offcanvas">Logg inn</button></a>
-        </li>
-      </ul>
-    </div>
-  </div>
-</nav>
 
 <body>
 
- <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="">
+        <img src="Nettsidelogo.png" width="200px" alt="Nettsidelogo" class="png">
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+        data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown"
+        aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNavDropdown">
+        <ul class="navbar-nav">
+
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="#">
+              <span id="navbarUser" class="ms-auto me-3 small text-muted"></span>
+            </a>
+          </li>
+
+          <li class="nav-item" href="terms.html">
+            <a class="nav-link" href="terms.html">Terms of use</a>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false">
+              Profile
+            </a>
+
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">My Profile</a></li>
+              <li><a class="dropdown-item" href="#">My Pins</a></li>
+              <li><a class="dropdown-item" href="#"></a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#">
+              <button id="loginBtn" class="btn btn-primary btn-sm">
+                Logg inn
+              </button>
+            </a>
+          </li>
+
+        </ul>
+      </div>
+    </div>
+</nav>
+
+  <!-- Denne henter kartet igjennom Leaflet -->
+
+  <div class="midcontainer">
+    <div id="map"></div>
+  </div>
+
+  <!-- INNLOGGINGSPANEL -->
+  <aside id="authPanel" class="auth-panel" aria-hidden="true">
+    <header class="p-3 border-bottom d-flex justify-content-between align-items-center">
+      <strong>Min profil</strong>
+      <button id="authCloseBtn" class="btn btn-sm btn-outline-secondary">
+        Lukk
+      </button>
+    </header>
+
+    <div class="p-3">
+
+      <div id="authLoggedOut">
+
+        <div class="d-flex gap-2 mb-3">
+          <button class="btn btn-sm btn-outline-dark active" data-tab="login">
+            Logg inn
+          </button>
+
+          <button class="btn btn-sm btn-outline-dark" data-tab="signup">
+            Opprett profil
+          </button>
+        </div>
+
+        <form id="loginForm" data-panel="login">
+          <input class="form-control mb-2" type="email" id="loginEmail"
+            placeholder="E-post" required />
+
+          <input class="form-control mb-3" type="password" id="loginPass"
+            placeholder="Passord" required />
+
+          <button class="btn btn-dark w-100 mb-2" type="submit">
+            Logg inn
+          </button>
+
+          <div id="loginMsg" class="text-muted small"></div>
+        </form>
+
+        <form id="signupForm" data-panel="signup" style="display:none;">
+          <input class="form-control mb-2" type="text" id="signupName"
+            placeholder="Brukernavn (valgfritt)" />
+
+          <input class="form-control mb-2" type="email" id="signupEmail"
+            placeholder="E-post" required />
+
+          <input class="form-control mb-3" type="password" id="signupPass"
+            placeholder="Passord (min. 6 tegn)" required />
+
+          <button class="btn btn-dark w-100 mb-2" type="submit">
+            Opprett profil
+          </button>
+
+          <div id="signupMsg" class="text-muted small mt-2"></div>
+        </form>
+
+      </div>
+
+      <div id="authLoggedIn" style="display:none;">
+        <p class="small text-muted mb-1" id="whoami"></p>
+
+        <div id="roleBadge" class="mb-2 small"></div>
+
+        <button id="logoutBtn" class="btn btn-outline-dark w-100">
+          Logg ut
+        </button>
+      </div>
+
+    </div>
+  </aside>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-  <script type="module" src="script.js"></script>
-  <script src="mapscript.js"></script>
+  <script type="module" src="loginscript.js"></script>
+  <script type="module" src="mapscript.js"></script>
 
 </body>
 

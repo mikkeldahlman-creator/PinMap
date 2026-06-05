@@ -1,0 +1,63 @@
+.png {
+    padding-bottom: 40px
+}
+
+
+.midcontainer {
+ display: flex;
+ justify-content: space-around;
+ align-items: center;
+ padding: 1rem;
+ background-color: rgb(224, 224, 224, 0.77);
+ border-radius: 3%;
+ }
+
+ .termscontainer {
+ display: flex;
+ justify-content: space-around;
+ align-items: center;
+ padding: 1rem;
+ background-color: rgb(224, 224, 224, 0.77);
+ border-radius: 3%;
+ }
+
+ .TextContainer {
+  background-color: rgb(255, 255, 255);
+  border-radius: 3%;
+  padding: 1rem;
+  animation: slideUp 0.6s ease-out;
+ }
+
+ /* Følte at jeg tenkte en funky kul animasjon */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#map {
+ height: 550px;   
+ width: 1300px;
+ border-radius: 8px;
+ 
+}
+
+/* Base */
+html, body { height:100%; }
+body { font-family: system-ui, sans-serif; background:#f7f9fc; color:#111; margin:0; }
+
+/* Auth-panel */
+.auth-panel{
+  position:fixed; top:0; right:0; height:100vh; width:340px; max-width:90vw;
+  background:#fff; border-left:1px solid #e9ecef; box-shadow:-10px 0 24px rgba(0,0,0,.08);
+  transform:translateX(100%); transition:transform .25s ease; z-index:1200;
+}
+.auth-panel.open{ transform:translateX(0); }
+
+.card-hover{ transition:box-shadow .2s ease }
+.card-hover:hover{ box-shadow:0 .5rem 1rem rgba(0,0,0,.08) }
